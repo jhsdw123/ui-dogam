@@ -15,6 +15,7 @@
 <header class="site-head">
   <div class="brand">🎨 UI 도감 <span class="brand-en">UI Field Guide</span></div>
   <nav class="site-nav">
+    <a href="#playground">🧪 실험실</a>
     <a href="#controls">조작</a>
     <a href="#inputs">입력</a>
     <a href="#navigation">탐색</a>
@@ -50,6 +51,36 @@
 </section>
 
 <main>
+
+<!-- ============ 믹스 & 매치 실험실 ============ -->
+<section class="cat" id="playground">
+  <h2 class="cat-title">🧪 믹스 & 매치 실험실 <span class="cat-en">Playground</span></h2>
+  <p class="cat-desc">배경 스타일 하나를 깔고, 그 위에 요소들을 <strong>각각 다른 스타일로</strong> 올려보세요.
+  "글래스모피즘 배경 + 뉴모피즘 버튼 + 네오브루탈리즘 드롭다운" 같은 조합을 눈으로 확인하고, 마음에 들면 레시피를 복사해 AI에게 전달하면 돼요.</p>
+
+  <div class="pg">
+    <div class="pg-controls">
+      <div class="pg-row">
+        <label class="pg-label">🖼️ 배경 스타일</label>
+        <select id="pgBg" class="input pg-select"></select>
+      </div>
+      <div class="pg-row">
+        <label class="pg-label">➕ 요소 올리기</label>
+        <select id="pgEl" class="input pg-select"></select>
+        <span class="pg-in">을(를)</span>
+        <select id="pgElTheme" class="input pg-select"></select>
+        <span class="pg-in">스타일로</span>
+        <button class="btn btn-primary btn-sm" id="pgAdd">추가</button>
+      </div>
+      <div class="pg-chips" id="pgChips"></div>
+      <div class="pg-row pg-actions">
+        <button class="btn btn-secondary btn-sm" id="pgRecipe">📋 이 조합 레시피 복사</button>
+        <button class="btn btn-ghost btn-sm" id="pgClear">전부 비우기</button>
+      </div>
+    </div>
+    <div class="pg-canvas" id="pgCanvas" data-theme="glass"></div>
+  </div>
+</section>
 
 <!-- ============ 1. 기본 조작 ============ -->
 <section class="cat" id="controls">
@@ -644,7 +675,8 @@
 <!-- ============ 스타일 사전 ============ -->
 <section class="cat" id="styles-dict">
   <h2 class="cat-title">📖 디자인 스타일 사전 <span class="cat-en">Style Dictionary</span></h2>
-  <p class="cat-desc">위에서 입어본 7가지 외에도 이런 스타일들이 있어요. 이름만 알아도 원하는 걸 설명하기 훨씬 쉬워져요.</p>
+  <p class="cat-desc">위에서 입어본 17가지 외에도 이런 스타일들이 있어요. 이름만 알아도 원하는 걸 설명하기 훨씬 쉬워져요.
+  난이도 배지: <span class="badge badge-ok">입문</span> 규칙만 알면 OK &nbsp;<span class="badge badge-warn">중급</span> 감각 필요 &nbsp;<span class="badge badge-danger">시니어</span> 움직임·3D·절제력의 영역</p>
   <div class="grid grid-dict" id="styleDict"></div>
 </section>
 

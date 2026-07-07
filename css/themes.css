@@ -9,7 +9,7 @@
 }
 
 /* ============ 1. 미니멀 & 플랫 (기본) ============ */
-body[data-theme="flat"] {
+[data-theme="flat"] {
   --c-bg: #f6f7f9;
   --c-header: rgba(246, 247, 249, .85);
   --c-surface: #ffffff;
@@ -41,7 +41,7 @@ body[data-theme="flat"] {
 }
 
 /* ============ 2. 글래스모피즘 ============ */
-body[data-theme="glass"] {
+[data-theme="glass"] {
   --c-bg: radial-gradient(900px 600px at 12% -5%, rgba(168, 85, 247, .55), transparent 60%),
           radial-gradient(800px 600px at 88% 10%, rgba(34, 211, 238, .4), transparent 55%),
           radial-gradient(900px 700px at 50% 110%, rgba(236, 72, 153, .35), transparent 60%),
@@ -74,10 +74,10 @@ body[data-theme="glass"] {
   --sh-inset: none;
   --glass-blur: 18px;
 }
-body[data-theme="glass"] .badge-dot { border: none; }
+[data-theme="glass"] .badge-dot { border: none; }
 
 /* ============ 3. 뉴모피즘 ============ */
-body[data-theme="neu"] {
+[data-theme="neu"] {
   --c-bg: #e3e8f0;
   --c-header: rgba(227, 232, 240, .9);
   --c-surface: #e3e8f0;
@@ -107,20 +107,20 @@ body[data-theme="neu"] {
   --sh-inset: inset 3px 3px 7px #c3cad8, inset -3px -3px 7px #ffffff;
   --glass-blur: 0px;
 }
-body[data-theme="neu"] .input,
-body[data-theme="neu"] .search,
-body[data-theme="neu"] .dropzone,
-body[data-theme="neu"] .seg,
-body[data-theme="neu"] .progress { box-shadow: var(--sh-inset); border-color: transparent; }
-body[data-theme="neu"] .btn-secondary,
-body[data-theme="neu"] .chip { border-color: transparent; }
-body[data-theme="neu"] .toggle + i { box-shadow: var(--sh-inset); }
-body[data-theme="neu"] .check input:not(:checked) + i,
-body[data-theme="neu"] .radio input:not(:checked) + i { box-shadow: var(--sh-inset); }
-body[data-theme="neu"] .seg input:checked + span { box-shadow: 3px 3px 7px #bfc6d4, -3px -3px 7px #ffffff; }
+[data-theme="neu"] .input,
+[data-theme="neu"] .search,
+[data-theme="neu"] .dropzone,
+[data-theme="neu"] .seg,
+[data-theme="neu"] .progress { box-shadow: var(--sh-inset); border-color: transparent; }
+[data-theme="neu"] .btn-secondary,
+[data-theme="neu"] .chip { border-color: transparent; }
+[data-theme="neu"] .toggle + i { box-shadow: var(--sh-inset); }
+[data-theme="neu"] .check input:not(:checked) + i,
+[data-theme="neu"] .radio input:not(:checked) + i { box-shadow: var(--sh-inset); }
+[data-theme="neu"] .seg input:checked + span { box-shadow: 3px 3px 7px #bfc6d4, -3px -3px 7px #ffffff; }
 
 /* ============ 4. 클레이모피즘 ============ */
-body[data-theme="clay"] {
+[data-theme="clay"] {
   --c-bg: linear-gradient(160deg, #fdf1f7 0%, #f0edff 55%, #e8f6ff 100%);
   --c-header: rgba(253, 244, 250, .8);
   --c-surface: #ffffff;
@@ -152,7 +152,7 @@ body[data-theme="clay"] {
 }
 
 /* ============ 5. 머티리얼 ============ */
-body[data-theme="material"] {
+[data-theme="material"] {
   --ff-head: Roboto, var(--ff-base);
   --c-bg: #fdf8fd;
   --c-header: rgba(253, 248, 253, .9);
@@ -185,7 +185,7 @@ body[data-theme="material"] {
 }
 
 /* ============ 6. 네온 / 사이버펑크 ============ */
-body[data-theme="neon"] {
+[data-theme="neon"] {
   --ff-head: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
   --c-bg: linear-gradient(rgba(0, 229, 255, .045) 1px, transparent 1px),
           linear-gradient(90deg, rgba(0, 229, 255, .045) 1px, transparent 1px),
@@ -219,14 +219,14 @@ body[data-theme="neon"] {
   --sh-inset: none;
   --glass-blur: 0px;
 }
-body[data-theme="neon"] { background-size: 34px 34px, 34px 34px, auto, auto; }
-body[data-theme="neon"] .hero h1 { text-shadow: 0 0 24px rgba(0, 229, 255, .55); }
-body[data-theme="neon"] .cat-title { text-shadow: 0 0 16px rgba(0, 229, 255, .35); }
-body[data-theme="neon"] .btn-primary:hover { box-shadow: 0 0 26px rgba(0, 229, 255, .8); }
-body[data-theme="neon"] .badge-accent { box-shadow: 0 0 10px rgba(0, 229, 255, .5); }
+[data-theme="neon"] { background-size: 34px 34px, 34px 34px, auto, auto; }
+[data-theme="neon"] .hero h1 { text-shadow: 0 0 24px rgba(0, 229, 255, .55); }
+[data-theme="neon"] .cat-title { text-shadow: 0 0 16px rgba(0, 229, 255, .35); }
+[data-theme="neon"] .btn-primary:hover { box-shadow: 0 0 26px rgba(0, 229, 255, .8); }
+[data-theme="neon"] .badge-accent { box-shadow: 0 0 10px rgba(0, 229, 255, .5); }
 
 /* ============ 7. 네오브루탈리즘 ============ */
-body[data-theme="brutal"] {
+[data-theme="brutal"] {
   --c-bg: #f6efdf;
   --c-header: #f6efdf;
   --c-surface: #ffffff;
@@ -256,10 +256,368 @@ body[data-theme="brutal"] {
   --sh-inset: none;
   --glass-blur: 0px;
 }
-body[data-theme="brutal"] .btn { border-color: #111; font-weight: 800; }
-body[data-theme="brutal"] .btn-ghost { border-color: transparent; }
-body[data-theme="brutal"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; filter: none; }
-body[data-theme="brutal"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
-body[data-theme="brutal"] .hero h1 { text-transform: none; }
-body[data-theme="brutal"] .badge { border: 2px solid #111; }
-body[data-theme="brutal"] .avatar { border-color: #111; }
+[data-theme="brutal"] .btn { border-color: #111; font-weight: 800; }
+[data-theme="brutal"] .btn-ghost { border-color: transparent; }
+[data-theme="brutal"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; filter: none; }
+[data-theme="brutal"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+[data-theme="brutal"] .hero h1 { text-transform: none; }
+[data-theme="brutal"] .badge { border: 2px solid #111; }
+[data-theme="brutal"] .avatar { border-color: #111; }
+
+/* ============ 8. 다크 럭셔리 ============ */
+[data-theme="darklux"] {
+  --ff-head: Georgia, "Times New Roman", serif;
+  --c-bg: radial-gradient(900px 500px at 50% -10%, rgba(212, 175, 55, .08), transparent 60%), #0d0c09;
+  --c-header: rgba(13, 12, 9, .85);
+  --c-surface: #161410;
+  --c-surface2: #201d16;
+  --c-demo: #11100c;
+  --c-popover: #1c1913;
+  --c-toast: #ece5d3; --c-toast-text: #171410;
+  --c-text: #ece5d3; --c-muted: #9c9077;
+  --c-accent: #d4af37; --c-on-accent: #171204;
+  --c-border: rgba(212, 175, 55, .18); --c-border-strong: rgba(212, 175, 55, .38); --w-border: 1px;
+  --c-input: #100f0b; --c-track: #2a2619;
+  --c-knob: #ece5d3; --c-knob-accent: #d4af37;
+  --c-seg-on: rgba(212, 175, 55, .16); --c-seg-on-text: #d4af37;
+  --c-focus: rgba(212, 175, 55, .22);
+  --c-star: #d4af37;
+  --c-progress: linear-gradient(90deg, #a8842a, #e8c96a);
+  --c-card-img: linear-gradient(135deg, #26210f, #3a3218);
+  --c-ok: #a3c585; --c-ok-bg: rgba(122, 163, 90, .12);
+  --c-warn: #e0b45c; --c-warn-bg: rgba(224, 180, 92, .1);
+  --c-danger: #d98a7e; --c-danger-bg: rgba(217, 138, 126, .12);
+  --c-info: #a9bfd4; --c-info-bg: rgba(169, 191, 212, .1);
+  --r-sm: 3px; --r-md: 5px; --r-lg: 8px; --r-btn: 3px; --r-pill: 999px;
+  --sh-sm: 0 2px 8px rgba(0, 0, 0, .5);
+  --sh-md: 0 8px 24px rgba(0, 0, 0, .6);
+  --sh-lg: 0 20px 50px rgba(0, 0, 0, .75);
+  --sh-btn: 0 4px 14px rgba(212, 175, 55, .25);
+  --sh-inset: none;
+  --glass-blur: 6px;
+}
+[data-theme="darklux"] .hero h1 { letter-spacing: .01em; }
+[data-theme="darklux"] .btn { letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; }
+
+/* ============ 9. 파스텔 소프트 ============ */
+[data-theme="pastel"] {
+  --c-bg: linear-gradient(150deg, #fff5f7 0%, #f2fbf7 50%, #f3f4ff 100%);
+  --c-header: rgba(255, 248, 250, .85);
+  --c-surface: #ffffff;
+  --c-surface2: #fbf3f6;
+  --c-demo: #fdf8fa;
+  --c-popover: #ffffff;
+  --c-toast: #7a6478; --c-toast-text: #ffffff;
+  --c-text: #5c5165; --c-muted: #a698ab;
+  --c-accent: #ef8fb4; --c-on-accent: #ffffff;
+  --c-border: #f5e6ec; --c-border-strong: #ecd6e0; --w-border: 1px;
+  --c-input: #fefbfc; --c-track: #f3e4ea;
+  --c-knob: #ffffff; --c-knob-accent: #ef8fb4;
+  --c-seg-on: #ffffff; --c-seg-on-text: #e0709c;
+  --c-focus: rgba(239, 143, 180, .22);
+  --c-star: #f7c948;
+  --c-progress: linear-gradient(90deg, #ef8fb4, #9ed9c3);
+  --c-card-img: linear-gradient(135deg, #ffe9f1, #e5f7ef);
+  --c-ok: #4d9a78; --c-ok-bg: #e6f5ee;
+  --c-warn: #b58a2c; --c-warn-bg: #fbf3dd;
+  --c-danger: #e0709c; --c-danger-bg: #fdebf2;
+  --c-info: #7f95e0; --c-info-bg: #edf1fd;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 3px 10px rgba(213, 155, 185, .14);
+  --sh-md: 0 8px 22px rgba(213, 155, 185, .2);
+  --sh-lg: 0 18px 44px rgba(180, 130, 165, .26);
+  --sh-btn: 0 5px 14px rgba(239, 143, 180, .35);
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+
+/* ============ 10. 코퍼레이트 클린 ============ */
+[data-theme="corporate"] {
+  --c-bg: #f4f7fb;
+  --c-header: rgba(255, 255, 255, .92);
+  --c-surface: #ffffff;
+  --c-surface2: #eef3f9;
+  --c-demo: #f4f7fb;
+  --c-popover: #ffffff;
+  --c-toast: #17335e; --c-toast-text: #ffffff;
+  --c-text: #1a2b49; --c-muted: #5d6b85;
+  --c-accent: #0052cc; --c-on-accent: #ffffff;
+  --c-border: #dbe3ef; --c-border-strong: #c3cfe2; --w-border: 1px;
+  --c-input: #ffffff; --c-track: #dfe7f2;
+  --c-knob: #ffffff; --c-knob-accent: #0052cc;
+  --c-seg-on: #ffffff; --c-seg-on-text: #0052cc;
+  --c-focus: rgba(0, 82, 204, .16);
+  --c-star: #f2a712;
+  --c-progress: #0052cc;
+  --c-card-img: linear-gradient(135deg, #e3edfb, #d3e2f7);
+  --c-ok: #1d7a4d; --c-ok-bg: #e4f4eb;
+  --c-warn: #97640a; --c-warn-bg: #fcf3dc;
+  --c-danger: #c9372c; --c-danger-bg: #fbeae8;
+  --c-info: #0052cc; --c-info-bg: #e7f0fd;
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-btn: 6px; --r-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(23, 43, 77, .08);
+  --sh-md: 0 3px 10px rgba(23, 43, 77, .12);
+  --sh-lg: 0 10px 28px rgba(23, 43, 77, .18);
+  --sh-btn: 0 1px 2px rgba(23, 43, 77, .12);
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+
+/* ============ 11. 노션 스타일 ============ */
+[data-theme="notion"] {
+  --c-bg: #ffffff;
+  --c-header: rgba(255, 255, 255, .95);
+  --c-surface: #ffffff;
+  --c-surface2: #f1f0ec;
+  --c-demo: #f7f6f3;
+  --c-popover: #ffffff;
+  --c-toast: #37352f; --c-toast-text: #ffffff;
+  --c-text: #37352f; --c-muted: #86847d;
+  --c-accent: #2383e2; --c-on-accent: #ffffff;
+  --c-border: #e9e8e4; --c-border-strong: #d6d4cf; --w-border: 1px;
+  --c-input: #fbfbfa; --c-track: #e9e8e4;
+  --c-knob: #ffffff; --c-knob-accent: #2383e2;
+  --c-seg-on: #ffffff; --c-seg-on-text: #37352f;
+  --c-focus: rgba(35, 131, 226, .18);
+  --c-star: #e9a13b;
+  --c-progress: #2383e2;
+  --c-card-img: #f1f0ec;
+  --c-ok: #337a58; --c-ok-bg: #ecf5ef;
+  --c-warn: #9a6b21; --c-warn-bg: #faf3dd;
+  --c-danger: #d44c47; --c-danger-bg: #fbecec;
+  --c-info: #2383e2; --c-info-bg: #e9f2fc;
+  --r-sm: 4px; --r-md: 6px; --r-lg: 8px; --r-btn: 6px; --r-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(15, 15, 15, .06);
+  --sh-md: 0 2px 6px rgba(15, 15, 15, .08), 0 1px 2px rgba(15, 15, 15, .06);
+  --sh-lg: 0 10px 24px rgba(15, 15, 15, .14);
+  --sh-btn: 0 1px 2px rgba(15, 15, 15, .08);
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+
+/* ============ 12. 레트로 픽셀 ============ */
+[data-theme="pixel"] {
+  --ff-base: "Galmuri11", "NeoDunggeunmo", ui-monospace, "SF Mono", Menlo, monospace;
+  --ff-head: var(--ff-base);
+  --c-bg: #1a1c2c;
+  --c-header: rgba(26, 28, 44, .95);
+  --c-surface: #262b44;
+  --c-surface2: #333861;
+  --c-demo: #1f2338;
+  --c-popover: #2c3150;
+  --c-toast: #ffcd75; --c-toast-text: #1a1c2c;
+  --c-text: #f4f4f4; --c-muted: #8e95b8;
+  --c-accent: #ffcd75; --c-on-accent: #1a1c2c;
+  --c-border: #565f89; --c-border-strong: #7b84ad; --w-border: 2px;
+  --c-input: #1f2338; --c-track: #3b4165;
+  --c-knob: #f4f4f4; --c-knob-accent: #ffcd75;
+  --c-seg-on: #ffcd75; --c-seg-on-text: #1a1c2c;
+  --c-focus: rgba(255, 205, 117, .3);
+  --c-star: #ffcd75;
+  --c-progress: #38b764;
+  --c-card-img: #29366f;
+  --c-ok: #38b764; --c-ok-bg: rgba(56, 183, 100, .15);
+  --c-warn: #ffcd75; --c-warn-bg: rgba(255, 205, 117, .12);
+  --c-danger: #ff5d6c; --c-danger-bg: rgba(255, 93, 108, .15);
+  --c-info: #41a6f6; --c-info-bg: rgba(65, 166, 246, .13);
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; --r-pill: 0px;
+  --sh-sm: 3px 3px 0 #10121e;
+  --sh-md: 5px 5px 0 #10121e;
+  --sh-lg: 8px 8px 0 #10121e;
+  --sh-btn: 4px 4px 0 #10121e;
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+[data-theme="pixel"] .avatar, body[data-theme="pixel"] .spinner,
+[data-theme="pixel"] .toggle + i, body[data-theme="pixel"] .toggle + i::after,
+[data-theme="pixel"] .radio i, body[data-theme="pixel"] .sk-avatar { border-radius: 0; }
+[data-theme="pixel"] .slider::-webkit-slider-thumb { border-radius: 0; }
+[data-theme="pixel"] .slider::-moz-range-thumb { border-radius: 0; }
+
+/* ============ 13. 오로라 그라데이션 ============ */
+[data-theme="aurora"] {
+  --c-bg: radial-gradient(1000px 700px at 15% -10%, rgba(125, 200, 255, .5), transparent 60%),
+          radial-gradient(900px 650px at 90% 5%, rgba(255, 150, 220, .45), transparent 55%),
+          radial-gradient(1000px 800px at 50% 115%, rgba(150, 255, 210, .45), transparent 60%),
+          #f5f3ff;
+  --c-header: rgba(250, 248, 255, .6);
+  --c-surface: rgba(255, 255, 255, .62);
+  --c-surface2: rgba(255, 255, 255, .8);
+  --c-demo: rgba(255, 255, 255, .45);
+  --c-popover: rgba(255, 255, 255, .92);
+  --c-toast: #3b3266; --c-toast-text: #ffffff;
+  --c-text: #2b2547; --c-muted: #6f6892;
+  --c-accent: #7c5cff; --c-on-accent: #ffffff;
+  --c-border: rgba(255, 255, 255, .75); --c-border-strong: rgba(150, 130, 230, .35); --w-border: 1px;
+  --c-input: rgba(255, 255, 255, .7); --c-track: rgba(150, 130, 230, .22);
+  --c-knob: #ffffff; --c-knob-accent: #7c5cff;
+  --c-seg-on: rgba(255, 255, 255, .95); --c-seg-on-text: #7c5cff;
+  --c-focus: rgba(124, 92, 255, .22);
+  --c-star: #f7b32d;
+  --c-progress: linear-gradient(90deg, #7c5cff, #ff7ac8, #4fd6a9);
+  --c-card-img: linear-gradient(135deg, rgba(124, 92, 255, .25), rgba(255, 122, 200, .25));
+  --c-ok: #14805e; --c-ok-bg: rgba(80, 220, 170, .2);
+  --c-warn: #966208; --c-warn-bg: rgba(255, 210, 110, .25);
+  --c-danger: #d5487f; --c-danger-bg: rgba(255, 130, 180, .18);
+  --c-info: #4b64d8; --c-info-bg: rgba(120, 150, 255, .16);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 4px 16px rgba(124, 92, 255, .12);
+  --sh-md: 0 10px 30px rgba(124, 92, 255, .18);
+  --sh-lg: 0 24px 60px rgba(100, 70, 220, .25);
+  --sh-btn: 0 6px 18px rgba(124, 92, 255, .35);
+  --sh-inset: none;
+  --glass-blur: 14px;
+}
+
+/* ============ 14. 리니어 스타일 ============ */
+[data-theme="linear"] {
+  --c-bg: radial-gradient(700px 400px at 50% -10%, rgba(94, 106, 210, .28), transparent 65%), #08090c;
+  --c-header: rgba(8, 9, 12, .8);
+  --c-surface: rgba(255, 255, 255, .035);
+  --c-surface2: rgba(255, 255, 255, .07);
+  --c-demo: rgba(255, 255, 255, .02);
+  --c-popover: #16171d;
+  --c-toast: #eef0f4; --c-toast-text: #101114;
+  --c-text: #eef0f4; --c-muted: #8a8f98;
+  --c-accent: #828fff; --c-on-accent: #0c0d21;
+  --c-border: rgba(255, 255, 255, .09); --c-border-strong: rgba(255, 255, 255, .18); --w-border: 1px;
+  --c-input: rgba(255, 255, 255, .04); --c-track: rgba(255, 255, 255, .12);
+  --c-knob: #eef0f4; --c-knob-accent: #828fff;
+  --c-seg-on: rgba(130, 143, 255, .18); --c-seg-on-text: #aab3ff;
+  --c-focus: rgba(130, 143, 255, .25);
+  --c-star: #e2b750;
+  --c-progress: linear-gradient(90deg, #5e6ad2, #9aa4ff);
+  --c-card-img: linear-gradient(135deg, rgba(94, 106, 210, .3), rgba(160, 120, 255, .18));
+  --c-ok: #6fd09a; --c-ok-bg: rgba(76, 175, 120, .12);
+  --c-warn: #e2c06a; --c-warn-bg: rgba(210, 170, 80, .1);
+  --c-danger: #ef8a9a; --c-danger-bg: rgba(220, 90, 110, .12);
+  --c-info: #86a9ff; --c-info-bg: rgba(100, 140, 255, .1);
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-btn: 8px; --r-pill: 999px;
+  --sh-sm: 0 2px 8px rgba(0, 0, 0, .35);
+  --sh-md: 0 8px 24px rgba(0, 0, 0, .45);
+  --sh-lg: 0 20px 60px rgba(0, 0, 0, .6), 0 0 40px rgba(94, 106, 210, .12);
+  --sh-btn: 0 2px 12px rgba(130, 143, 255, .3);
+  --sh-inset: none;
+  --glass-blur: 10px;
+}
+[data-theme="linear"] .hero h1 {
+  background: linear-gradient(180deg, #ffffff, #b3b8c4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ============ 15. Y2K ============ */
+[data-theme="y2k"] {
+  --c-bg: linear-gradient(135deg, #dfe9f8 0%, #f3ddf3 45%, #d6e6ff 100%);
+  --c-header: rgba(240, 245, 253, .8);
+  --c-surface: linear-gradient(180deg, #ffffff 0%, #e6edf9 100%);
+  --c-surface2: #eef3fb;
+  --c-demo: rgba(255, 255, 255, .5);
+  --c-popover: #f5f8fd;
+  --c-toast: #223a77; --c-toast-text: #d6f4ff;
+  --c-text: #1c2f5e; --c-muted: #5f74a8;
+  --c-accent: #ff4fd8; --c-on-accent: #ffffff;
+  --c-border: #b9c9e4; --c-border-strong: #9db2d8; --w-border: 1px;
+  --c-input: #ffffff; --c-track: #ccd9ef;
+  --c-knob: #ffffff; --c-knob-accent: #ff4fd8;
+  --c-seg-on: #ffffff; --c-seg-on-text: #ff2fcf;
+  --c-focus: rgba(255, 79, 216, .25);
+  --c-star: #ffb02e;
+  --c-progress: linear-gradient(90deg, #ff4fd8, #37c8ff);
+  --c-card-img: linear-gradient(135deg, #cfe4ff, #ffd9f6);
+  --c-ok: #0e8a68; --c-ok-bg: #dcf5ec;
+  --c-warn: #9c6a10; --c-warn-bg: #fdf0d3;
+  --c-danger: #e5397f; --c-danger-bg: #fde3ee;
+  --c-info: #2d7bff; --c-info-bg: #e2edff;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 2px 6px rgba(60, 90, 160, .18), inset 0 1px 0 #ffffff;
+  --sh-md: 0 6px 16px rgba(60, 90, 160, .22), inset 0 1px 0 #ffffff;
+  --sh-lg: 0 16px 40px rgba(60, 90, 160, .3);
+  --sh-btn: 0 4px 12px rgba(255, 79, 216, .4), inset 0 2px 3px rgba(255, 255, 255, .7), inset 0 -3px 6px rgba(160, 20, 140, .35);
+  --sh-inset: inset 0 2px 4px rgba(60, 90, 160, .12);
+  --glass-blur: 4px;
+}
+[data-theme="y2k"] .btn-primary {
+  background: linear-gradient(180deg, #ff8ae6 0%, #ff3fd3 50%, #e51fb8 51%, #ff5fda 100%);
+}
+[data-theme="y2k"] .badge-accent {
+  background: linear-gradient(180deg, #ff8ae6, #e51fb8);
+}
+[data-theme="y2k"] .hero h1 {
+  background: linear-gradient(180deg, #4f7dff, #ff4fd8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ============ 16. 베이퍼웨이브 ============ */
+[data-theme="vaporwave"] {
+  --ff-head: Georgia, "Times New Roman", serif;
+  --c-bg: linear-gradient(180deg, #16043a 0%, #3c0d63 45%, #a3319f 85%, #ff8ad8 130%);
+  --c-header: rgba(22, 4, 58, .75);
+  --c-surface: rgba(46, 14, 86, .72);
+  --c-surface2: rgba(70, 25, 115, .75);
+  --c-demo: rgba(20, 5, 50, .45);
+  --c-popover: rgba(40, 10, 80, .95);
+  --c-toast: #ff71ce; --c-toast-text: #2a0845;
+  --c-text: #f6e9ff; --c-muted: #c3a1e0;
+  --c-accent: #01f9f4; --c-on-accent: #102340;
+  --c-border: rgba(255, 113, 206, .35); --c-border-strong: rgba(255, 113, 206, .55); --w-border: 1px;
+  --c-input: rgba(20, 5, 50, .55); --c-track: rgba(255, 255, 255, .18);
+  --c-knob: #ffffff; --c-knob-accent: #01f9f4;
+  --c-seg-on: rgba(1, 249, 244, .2); --c-seg-on-text: #01f9f4;
+  --c-focus: rgba(1, 249, 244, .3);
+  --c-star: #ffd319;
+  --c-progress: linear-gradient(90deg, #01f9f4, #ff71ce);
+  --c-card-img: linear-gradient(180deg, rgba(255, 113, 206, .4), rgba(1, 249, 244, .3));
+  --c-ok: #7dffbe; --c-ok-bg: rgba(60, 255, 170, .14);
+  --c-warn: #ffd319; --c-warn-bg: rgba(255, 211, 25, .14);
+  --c-danger: #ff6392; --c-danger-bg: rgba(255, 99, 146, .18);
+  --c-info: #7fd4ff; --c-info-bg: rgba(127, 212, 255, .14);
+  --r-sm: 6px; --r-md: 9px; --r-lg: 14px; --r-btn: 9px; --r-pill: 999px;
+  --sh-sm: 0 4px 14px rgba(10, 0, 35, .45);
+  --sh-md: 0 8px 28px rgba(10, 0, 35, .55), 0 0 18px rgba(255, 113, 206, .18);
+  --sh-lg: 0 20px 55px rgba(10, 0, 35, .7), 0 0 40px rgba(255, 113, 206, .25);
+  --sh-btn: 0 0 18px rgba(1, 249, 244, .5);
+  --sh-inset: none;
+  --glass-blur: 8px;
+}
+[data-theme="vaporwave"] .hero h1 {
+  font-style: italic;
+  text-shadow: 3px 3px 0 rgba(255, 113, 206, .8), -3px -3px 0 rgba(1, 249, 244, .6);
+}
+
+/* ============ 17. 프루티거 에어로 ============ */
+[data-theme="frutiger"] {
+  --c-bg: linear-gradient(180deg, #6fc3f7 0%, #b8e6ff 40%, #d9f3e4 75%, #9fdc8f 115%);
+  --c-header: rgba(230, 246, 255, .65);
+  --c-surface: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(235, 248, 255, .75) 100%);
+  --c-surface2: rgba(255, 255, 255, .75);
+  --c-demo: rgba(255, 255, 255, .4);
+  --c-popover: rgba(250, 253, 255, .95);
+  --c-toast: #0b4f7e; --c-toast-text: #e5f6ff;
+  --c-text: #0b3d5c; --c-muted: #47749a;
+  --c-accent: #1f9be0; --c-on-accent: #ffffff;
+  --c-border: rgba(255, 255, 255, .9); --c-border-strong: rgba(70, 150, 200, .4); --w-border: 1px;
+  --c-input: rgba(255, 255, 255, .85); --c-track: rgba(90, 160, 210, .25);
+  --c-knob: #ffffff; --c-knob-accent: #1f9be0;
+  --c-seg-on: #ffffff; --c-seg-on-text: #1279b8;
+  --c-focus: rgba(31, 155, 224, .25);
+  --c-star: #ffb02e;
+  --c-progress: linear-gradient(90deg, #1f9be0, #62d26f);
+  --c-card-img: linear-gradient(135deg, #bfe7ff, #d3f5cd);
+  --c-ok: #1b7f3f; --c-ok-bg: rgba(120, 230, 150, .3);
+  --c-warn: #93650c; --c-warn-bg: rgba(255, 220, 120, .35);
+  --c-danger: #cf3f52; --c-danger-bg: rgba(255, 150, 160, .28);
+  --c-info: #1279b8; --c-info-bg: rgba(140, 210, 255, .3);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 3px 10px rgba(20, 80, 130, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
+  --sh-md: 0 8px 22px rgba(20, 80, 130, .22), inset 0 1px 0 rgba(255, 255, 255, .95);
+  --sh-lg: 0 18px 44px rgba(20, 80, 130, .3);
+  --sh-btn: 0 5px 14px rgba(18, 121, 184, .45), inset 0 2px 4px rgba(255, 255, 255, .75), inset 0 -4px 8px rgba(10, 80, 140, .35);
+  --sh-inset: inset 0 2px 5px rgba(20, 80, 130, .12);
+  --glass-blur: 10px;
+}
+[data-theme="frutiger"] .btn-primary {
+  background: linear-gradient(180deg, #5cc4f7 0%, #1f9be0 48%, #0e83c9 52%, #3db4f2 100%);
+}
+[data-theme="frutiger"] .badge-accent {
+  background: linear-gradient(180deg, #5cc4f7, #0e83c9);
+}
