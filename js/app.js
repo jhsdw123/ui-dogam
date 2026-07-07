@@ -278,14 +278,19 @@ function applyAccents() {
   accentStyleTag.textContent =
     Object.entries(customAccents).map(([k, v]) => accentCss(k, v)).join("\n") + "\n" +
     Object.entries(customBgs).map(([k, v]) => bgCss(k, v)).join("\n");
-  const cur = document.body.dataset.theme;
-  const pick = $("#accentPick");
-  if (pick && cur) pick.value = customAccents[cur] || THEME_ACCENTS[cur] || "#2563eb";
-  renderBgPicks();
+  /* 주의: 여기서 색상판을 다시 그리면 안 됨 —
+     드래그로 색을 고르는 도중에 input이 파괴돼 실시간 반영이 끊긴다. */
   try {
     localStorage.setItem("ui-dogam-accents", JSON.stringify(customAccents));
     localStorage.setItem("ui-dogam-bgs", JSON.stringify(customBgs));
   } catch (e) {}
+}
+
+function syncColorPickers() {
+  const cur = document.body.dataset.theme;
+  const pick = $("#accentPick");
+  if (pick && cur) pick.value = customAccents[cur] || THEME_ACCENTS[cur] || "#2563eb";
+  renderBgPicks();
 }
 
 function renderBgPicks() {
@@ -315,6 +320,7 @@ $("#accentReset").addEventListener("click", () => {
   delete customAccents[document.body.dataset.theme];
   delete customBgs[document.body.dataset.theme];
   applyAccents();
+  syncColorPickers();
   toast("이 스타일의 기본색으로 되돌렸어요 🎨");
 });
 
@@ -340,6 +346,7 @@ function setTheme(key) {
   $("#styleWarn").textContent = t.warn;
   $("#styleKeys").textContent = t.keys;
   applyAccents();
+  syncColorPickers();
   try { localStorage.setItem("ui-dogam-theme", key); } catch (e) {}
 }
 
