@@ -102,6 +102,21 @@ a { color: inherit; }
 .style-meta strong { color: var(--c-text); margin-right: 6px; }
 .style-meta span { color: var(--c-muted); }
 
+.style-color {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px dashed var(--c-border);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 13.5px;
+}
+.style-color-hint { color: var(--c-muted); font-size: 12.5px; flex: 1; min-width: 180px; }
+input[type="color"] {
+  width: 46px; height: 34px; padding: 2px;
+  border: var(--w-border) solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-input);
+  cursor: pointer;
+}
+
 /* ---------- 카테고리 섹션 ---------- */
 main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
 .cat { padding: clamp(36px, 5vw, 64px) 0 8px; scroll-margin-top: 80px; }
@@ -246,6 +261,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
   position: absolute; top: 0; left: 10px;
   font-size: 10.5px; font-weight: 700;
   letter-spacing: .02em;
+  white-space: nowrap; max-width: calc(100% - 44px);
+  overflow: hidden; text-overflow: ellipsis;
   background: rgba(12, 14, 24, .6); color: #fff;
   padding: 2px 9px; border-radius: 999px;
   -webkit-backdrop-filter: blur(4px);

@@ -189,6 +189,53 @@ function copyText(text, label) {
     .catch(() => toast("복사에 실패했어요 😢"));
 }
 
+/* ---------- 포인트 색 커스텀 ----------
+   스타일별로 사용자가 고른 색을 <style> 태그로 주입한다.
+   [data-theme] 선택자라서 페이지·칩·실험실 요소 전부에 적용됨. */
+const THEME_ACCENTS = {
+  flat: "#2563eb", glass: "#7dd3fc", neu: "#6d5dfc", clay: "#9b7bf7",
+  material: "#6750a4", neon: "#00e5ff", brutal: "#ffd23f", darklux: "#d4af37",
+  pastel: "#ef8fb4", corporate: "#0052cc", notion: "#2383e2", pixel: "#ffcd75",
+  aurora: "#7c5cff", linear: "#828fff", y2k: "#ff4fd8", vaporwave: "#01f9f4",
+  frutiger: "#1f9be0"
+};
+let customAccents = {};
+try { customAccents = JSON.parse(localStorage.getItem("ui-dogam-accents") || "{}") || {}; } catch (e) {}
+const urlAccent = new URLSearchParams(location.search).get("accent");
+
+const accentStyleTag = document.createElement("style");
+document.head.appendChild(accentStyleTag);
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function accentCss(key, hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const on = (.299 * r + .587 * g + .114 * b) > 150 ? "#15171c" : "#ffffff";
+  return `[data-theme="${key}"]{--c-accent:${hex};--c-knob-accent:${hex};--c-progress:${hex};--c-focus:rgba(${r},${g},${b},.25);--c-on-accent:${on};--sh-btn:0 3px 12px rgba(${r},${g},${b},.35);}
+[data-theme="${key}"] .btn-primary,[data-theme="${key}"] .badge-accent{background:var(--c-accent);}`;
+}
+
+function applyAccents() {
+  accentStyleTag.textContent = Object.entries(customAccents).map(([k, v]) => accentCss(k, v)).join("\n");
+  const cur = document.body.dataset.theme;
+  const pick = $("#accentPick");
+  if (pick && cur) pick.value = customAccents[cur] || THEME_ACCENTS[cur] || "#2563eb";
+  try { localStorage.setItem("ui-dogam-accents", JSON.stringify(customAccents)); } catch (e) {}
+}
+
+$("#accentPick").addEventListener("input", () => {
+  customAccents[document.body.dataset.theme] = $("#accentPick").value;
+  applyAccents();
+});
+$("#accentReset").addEventListener("click", () => {
+  delete customAccents[document.body.dataset.theme];
+  applyAccents();
+  toast("이 스타일의 기본색으로 되돌렸어요 🎨");
+});
+
 /* ---------- 스타일 피커 ---------- */
 const picker = $("#stylePicker");
 Object.entries(THEMES).forEach(([key, t]) => {
@@ -210,6 +257,7 @@ function setTheme(key) {
   $("#styleGood").textContent = t.good;
   $("#styleWarn").textContent = t.warn;
   $("#styleKeys").textContent = t.keys;
+  applyAccents();
   try { localStorage.setItem("ui-dogam-theme", key); } catch (e) {}
 }
 
@@ -222,7 +270,9 @@ let saved = "flat";
 try { saved = localStorage.getItem("ui-dogam-theme") || "flat"; } catch (e) {}
 const urlTheme = new URLSearchParams(location.search).get("theme");
 if (urlTheme) saved = urlTheme;
-setTheme(THEMES[saved] ? saved : "flat");
+if (!THEMES[saved]) saved = "flat";
+if (urlAccent && /^[0-9a-fA-F]{6}$/.test(urlAccent)) customAccents[saved] = "#" + urlAccent;
+setTheme(saved);
 
 /* ---------- 영어 이름 복사 버튼 ---------- */
 $$("[data-copy]").forEach(b =>
@@ -365,6 +415,20 @@ const PG_ELEMENTS = {
   alert:    { ko: "알림 배너", en: "Alert Banner", wide: true, html: `<div class="alert alert-info">ℹ️ 새 버전이 나왔어요.</div>` },
   pager:    { ko: "페이지네이션", en: "Pagination", html: `<nav class="pager"><button>‹</button><button>1</button><button class="is-on">2</button><button>3</button><button>›</button></nav>` },
   stat:     { ko: "통계 카드", en: "Stat Card", html: `<div class="stat"><small>이번 달 방문자</small><b>12,480</b><span class="stat-up">▲ 18%</span></div>` },
+  textarea: { ko: "텍스트 영역", en: "Textarea", html: `<div class="field" style="min-width:220px"><label>후기 남기기</label><textarea class="input" rows="2" placeholder="어떤 점이 좋았나요?"></textarea></div>` },
+  datepicker:{ ko: "날짜 선택", en: "Date Picker", html: `<div class="field"><label>체크인 날짜</label><input type="date" class="input" value="2026-07-07"></div>` },
+  upload:   { ko: "파일 업로드", en: "File Upload", html: `<label class="dropzone" style="min-width:220px"><span class="dz-icon">📂</span><span><b>클릭</b>하거나 끌어다 놓기</span><small>PNG, JPG — 최대 10MB</small></label>` },
+  navbar:   { ko: "내비게이션 바", en: "Navigation Bar", wide: true, html: `<div class="mock-navbar"><b class="mock-logo">◆ Logo</b><nav><a class="is-on">홈</a><a>제품</a><a>가격</a></nav><button class="btn btn-primary btn-sm">시작하기</button></div>` },
+  tabs:     { ko: "탭", en: "Tabs", html: `<div style="min-width:220px"><div class="tabs"><button class="tab is-on">소개</button><button class="tab">리뷰</button><button class="tab">Q&A</button></div></div>` },
+  crumb:    { ko: "브레드크럼", en: "Breadcrumb", html: `<nav class="crumb"><a>홈</a><i>›</i><a>아우터</a><i>›</i><b>코트</b></nav>` },
+  tabbar:   { ko: "하단 탭바", en: "Bottom Tab Bar", html: `<div class="mock-tabbar" style="min-width:260px"><button class="is-on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>홈</span></button><button><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>검색</span></button><button><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span>마이</span></button></div>` },
+  drawer:   { ko: "드로어", en: "Drawer / Side Menu", wide: true, html: `<div class="mock-drawer-stage"><div class="mock-drawer"><b>☰ 메뉴</b><a class="is-on">📊 대시보드</a><a>📁 내 파일</a><a>⚙️ 설정</a></div><div class="mock-drawer-body"><div class="sk-line" style="width:80%"></div><div class="sk-line" style="width:60%"></div></div></div>` },
+  tooltip:  { ko: "툴팁", en: "Tooltip", html: `<button class="btn btn-secondary tip" data-tip="말풍선 설명이에요!">마우스를 올려보세요</button>` },
+  carousel: { ko: "캐러셀", en: "Carousel", html: `<div class="carousel" style="width:280px"><div class="car-track"><div class="car-slide">🌆 배너 1</div><div class="car-slide">🎺 배너 2</div><div class="car-slide">🌙 배너 3</div></div><button class="car-btn car-prev">‹</button><button class="car-btn car-next">›</button><div class="car-dots"><i class="is-on"></i><i></i><i></i></div></div>` },
+  timeline: { ko: "타임라인", en: "Timeline", html: `<ol class="timeline" style="min-width:200px"><li class="is-done"><b>주문 완료</b><span>7월 5일</span></li><li class="is-now"><b>배송 중</b><span>오늘</span></li><li><b>배송 완료</b><span>예정</span></li></ol>` },
+  empty:    { ko: "빈 상태", en: "Empty State", html: `<div class="empty"><span class="empty-icon">🗂️</span><b>아직 저장한 곡이 없어요</b><p>♥를 눌러 목록을 만들어보세요.</p><button class="btn btn-primary btn-sm">둘러보기</button></div>` },
+  skeleton: { ko: "스켈레톤", en: "Skeleton", html: `<div class="sk-card" style="min-width:220px"><div class="sk-avatar"></div><div class="sk-lines"><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:45%"></div></div></div>` },
+  toastEl:  { ko: "토스트", en: "Toast", html: `<div class="toast-item" style="animation:none">🍞 저장되었습니다</div>` },
 };
 
 /* 사용자 예시 그대로 기본 조합: 글래스 배경 + 뉴모피즘 버튼·스테퍼 + 브루탈 드롭다운 */
@@ -381,6 +445,18 @@ try {
     pgItems = savedPg.items.filter(i => PG_ELEMENTS[i.el] && THEMES[i.theme]);
   }
 } catch (e) {}
+if (new URLSearchParams(location.search).get("pgdemo")) {
+  pgBg = "aurora";
+  pgItems = [
+    { el: "navbar", theme: "material" }, { el: "tabs", theme: "glass" },
+    { el: "carousel", theme: "y2k" }, { el: "timeline", theme: "brutal" },
+    { el: "skeleton", theme: "neu" }, { el: "empty", theme: "clay" },
+    { el: "tooltip", theme: "darklux" }, { el: "crumb", theme: "pixel" },
+    { el: "tabbar", theme: "frutiger" }, { el: "upload", theme: "vaporwave" },
+    { el: "datepicker", theme: "notion" }, { el: "toastEl", theme: "neon" },
+    { el: "drawer", theme: "linear" },
+  ];
+}
 
 const pgBgSel = $("#pgBg"), pgElSel = $("#pgEl"), pgThemeSel = $("#pgElTheme"), pgCanvas = $("#pgCanvas");
 
@@ -454,6 +530,24 @@ pgCanvas.addEventListener("click", e => {
     item.classList.add("is-on");
     ddEl.querySelector("summary b").textContent = item.textContent;
     ddEl.removeAttribute("open");
+    return;
+  }
+  const tab = e.target.closest(".tab");
+  if (tab) {
+    tab.parentElement.querySelectorAll(".tab").forEach(t => t.classList.remove("is-on"));
+    tab.classList.add("is-on");
+    return;
+  }
+  const carBtn = e.target.closest(".car-btn");
+  if (carBtn) {
+    const car = carBtn.closest(".carousel");
+    const track = car.querySelector(".car-track");
+    const n = track.children.length;
+    const cur = Number(car.dataset.i || 0);
+    const next = (cur + (carBtn.classList.contains("car-next") ? 1 : -1) + n) % n;
+    car.dataset.i = next;
+    track.style.transform = `translateX(-${next * 100}%)`;
+    [...car.querySelectorAll(".car-dots i")].forEach((d, i) => d.classList.toggle("is-on", i === next));
   }
 });
 
