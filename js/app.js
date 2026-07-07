@@ -201,6 +201,8 @@ const THEME_ACCENTS = {
 };
 let customAccents = {};
 try { customAccents = JSON.parse(localStorage.getItem("ui-dogam-accents") || "{}") || {}; } catch (e) {}
+let customBgs = {};
+try { customBgs = JSON.parse(localStorage.getItem("ui-dogam-bgs") || "{}") || {}; } catch (e) {}
 const urlAccent = new URLSearchParams(location.search).get("accent");
 
 const accentStyleTag = document.createElement("style");
@@ -210,6 +212,44 @@ function hexToRgb(hex) {
   const n = parseInt(hex.slice(1), 16);
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
+function rgba(hex, a) { const { r, g, b } = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+function darken(hex, f) {
+  const { r, g, b } = hexToRgb(hex);
+  const m = v => Math.max(0, Math.round(v * (1 - f)));
+  return `rgb(${m(r)},${m(g)},${m(b)})`;
+}
+
+/* 스타일별 배경 레시피: 색이 몇 칸이고 어떻게 섞이는지.
+   base = 헤더 색을 뽑아올 슬롯 번호 */
+const BG_DEFS = {
+  flat:      { labels: ["배경"], colors: ["#f6f7f9"], base: 0, build: c => c[0] },
+  glass:     { labels: ["빛 1", "빛 2", "빛 3", "바탕"], colors: ["#a855f7", "#22d3ee", "#ec4899", "#131033"], base: 3,
+    build: c => `radial-gradient(900px 600px at 12% -5%, ${rgba(c[0], .55)}, transparent 60%),radial-gradient(800px 600px at 88% 10%, ${rgba(c[1], .4)}, transparent 55%),radial-gradient(900px 700px at 50% 110%, ${rgba(c[2], .35)}, transparent 60%),${c[3]}` },
+  neu:       { labels: ["배경"], colors: ["#e3e8f0"], base: 0, build: c => c[0] },
+  clay:      { labels: ["색 1", "색 2", "색 3"], colors: ["#fdf1f7", "#f0edff", "#e8f6ff"], base: 0,
+    build: c => `linear-gradient(160deg, ${c[0]} 0%, ${c[1]} 55%, ${c[2]} 100%)` },
+  material:  { labels: ["배경"], colors: ["#fdf8fd"], base: 0, build: c => c[0] },
+  neon:      { labels: ["글로우", "바탕"], colors: ["#ff2ec4", "#060611"], base: 1,
+    build: c => `linear-gradient(rgba(0,229,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(0,229,255,.045) 1px, transparent 1px),radial-gradient(800px 500px at 80% -10%, ${rgba(c[0], .16)}, transparent 60%),${c[1]}` },
+  brutal:    { labels: ["배경"], colors: ["#f6efdf"], base: 0, build: c => c[0] },
+  darklux:   { labels: ["윗빛", "바탕"], colors: ["#d4af37", "#0d0c09"], base: 1,
+    build: c => `radial-gradient(900px 500px at 50% -10%, ${rgba(c[0], .08)}, transparent 60%), ${c[1]}` },
+  pastel:    { labels: ["색 1", "색 2", "색 3"], colors: ["#fff5f7", "#f2fbf7", "#f3f4ff"], base: 0,
+    build: c => `linear-gradient(150deg, ${c[0]} 0%, ${c[1]} 50%, ${c[2]} 100%)` },
+  corporate: { labels: ["배경"], colors: ["#f4f7fb"], base: 0, build: c => c[0] },
+  notion:    { labels: ["배경"], colors: ["#ffffff"], base: 0, build: c => c[0] },
+  pixel:     { labels: ["배경"], colors: ["#1a1c2c"], base: 0, build: c => c[0] },
+  aurora:    { labels: ["빛 1", "빛 2", "빛 3", "바탕"], colors: ["#7dc8ff", "#ff96dc", "#96ffd2", "#f5f3ff"], base: 3,
+    build: c => `radial-gradient(1000px 700px at 15% -10%, ${rgba(c[0], .5)}, transparent 60%),radial-gradient(900px 650px at 90% 5%, ${rgba(c[1], .45)}, transparent 55%),radial-gradient(1000px 800px at 50% 115%, ${rgba(c[2], .45)}, transparent 60%),${c[3]}` },
+  linear:    { labels: ["글로우", "바탕"], colors: ["#5e6ad2", "#08090c"], base: 1,
+    build: c => `radial-gradient(700px 400px at 50% -10%, ${rgba(c[0], .28)}, transparent 65%), ${c[1]}` },
+  y2k:       { labels: ["색 1", "색 2", "색 3"], colors: ["#dfe9f8", "#f3ddf3", "#d6e6ff"], base: 0,
+    build: c => `linear-gradient(135deg, ${c[0]} 0%, ${c[1]} 45%, ${c[2]} 100%)` },
+  vaporwave: { labels: ["밤하늘", "보라", "자홍", "노을"], colors: ["#16043a", "#3c0d63", "#a3319f", "#ff8ad8"], base: 0,
+    build: c => `linear-gradient(180deg, ${c[0]} 0%, ${c[1]} 45%, ${c[2]} 85%, ${c[3]} 130%)` },
+  frutiger:  { labels: ["하늘", "연하늘", "연둣빛", "잔디"], colors: ["#6fc3f7", "#b8e6ff", "#d9f3e4", "#9fdc8f"], base: 0,
+    build: c => `linear-gradient(180deg, ${c[0]} 0%, ${c[1]} 40%, ${c[2]} 75%, ${c[3]} 115%)` },
+};
 
 function accentCss(key, hex) {
   const { r, g, b } = hexToRgb(hex);
@@ -218,13 +258,54 @@ function accentCss(key, hex) {
 [data-theme="${key}"] .btn-primary,[data-theme="${key}"] .badge-accent{background:var(--c-accent);}`;
 }
 
+function bgCss(key, colors) {
+  const def = BG_DEFS[key];
+  const base = colors[def.base];
+  let vars = `--c-bg:${def.build(colors)};--c-header:${rgba(base, .85)};`;
+  if (key === "neu") {
+    /* 뉴모피즘은 배경색으로 그림자·표면까지 다시 계산해야 입체감이 유지됨 */
+    const d = darken(base, .18);
+    vars += `--c-surface:${base};--c-input:${base};--c-popover:${base};--c-demo:transparent;` +
+      `--c-surface2:${darken(base, .04)};--c-track:${darken(base, .1)};--c-card-img:${darken(base, .06)};` +
+      `--sh-sm:5px 5px 10px ${d}, -5px -5px 10px #ffffff;--sh-md:8px 8px 16px ${d}, -8px -8px 16px #ffffff;` +
+      `--sh-lg:12px 12px 24px ${d}, -12px -12px 24px #ffffff;--sh-btn:5px 5px 10px ${d}, -5px -5px 10px #ffffff;` +
+      `--sh-inset:inset 3px 3px 7px ${d}, inset -3px -3px 7px #ffffff;`;
+  }
+  return `[data-theme="${key}"]{${vars}}`;
+}
+
 function applyAccents() {
-  accentStyleTag.textContent = Object.entries(customAccents).map(([k, v]) => accentCss(k, v)).join("\n");
+  accentStyleTag.textContent =
+    Object.entries(customAccents).map(([k, v]) => accentCss(k, v)).join("\n") + "\n" +
+    Object.entries(customBgs).map(([k, v]) => bgCss(k, v)).join("\n");
   const cur = document.body.dataset.theme;
   const pick = $("#accentPick");
   if (pick && cur) pick.value = customAccents[cur] || THEME_ACCENTS[cur] || "#2563eb";
-  try { localStorage.setItem("ui-dogam-accents", JSON.stringify(customAccents)); } catch (e) {}
+  renderBgPicks();
+  try {
+    localStorage.setItem("ui-dogam-accents", JSON.stringify(customAccents));
+    localStorage.setItem("ui-dogam-bgs", JSON.stringify(customBgs));
+  } catch (e) {}
 }
+
+function renderBgPicks() {
+  const cur = document.body.dataset.theme;
+  const def = BG_DEFS[cur];
+  if (!def) return;
+  const colors = customBgs[cur] || def.colors;
+  $("#bgPicks").innerHTML = def.labels.map((label, i) =>
+    `<span class="bg-slot"><input type="color" data-slot="${i}" value="${colors[i]}"><small>${label}</small></span>`
+  ).join("");
+}
+
+$("#bgPicks").addEventListener("input", e => {
+  const input = e.target.closest("input[type=color]");
+  if (!input) return;
+  const cur = document.body.dataset.theme;
+  if (!customBgs[cur]) customBgs[cur] = [...BG_DEFS[cur].colors];
+  customBgs[cur][Number(input.dataset.slot)] = input.value;
+  applyAccents();
+});
 
 $("#accentPick").addEventListener("input", () => {
   customAccents[document.body.dataset.theme] = $("#accentPick").value;
@@ -232,6 +313,7 @@ $("#accentPick").addEventListener("input", () => {
 });
 $("#accentReset").addEventListener("click", () => {
   delete customAccents[document.body.dataset.theme];
+  delete customBgs[document.body.dataset.theme];
   applyAccents();
   toast("이 스타일의 기본색으로 되돌렸어요 🎨");
 });
@@ -272,6 +354,11 @@ const urlTheme = new URLSearchParams(location.search).get("theme");
 if (urlTheme) saved = urlTheme;
 if (!THEMES[saved]) saved = "flat";
 if (urlAccent && /^[0-9a-fA-F]{6}$/.test(urlAccent)) customAccents[saved] = "#" + urlAccent;
+const urlBg = new URLSearchParams(location.search).get("bg");
+if (urlBg) {
+  const parts = urlBg.split("-").filter(h => /^[0-9a-fA-F]{6}$/.test(h)).map(h => "#" + h);
+  if (parts.length) customBgs[saved] = BG_DEFS[saved].colors.map((c, i) => parts[i] || c);
+}
 setTheme(saved);
 
 /* ---------- 영어 이름 복사 버튼 ---------- */
@@ -480,8 +567,9 @@ function pgRender() {
   } else {
     pgCanvas.innerHTML = pgItems.map((item, i) => {
       const el = PG_ELEMENTS[item.el], t = THEMES[item.theme];
-      return `<div class="pg-el${el.wide ? " pg-el-wide" : ""}" data-theme="${item.theme}">
+      return `<div class="pg-el${el.wide ? " pg-el-wide" : ""}" data-theme="${item.theme}" data-i="${i}">
         <span class="pg-tag">${t.emoji} ${t.name} · ${el.ko}</span>
+        <button class="pg-handle" title="끌어서 순서 바꾸기">⠿</button>
         <button class="pg-x" data-i="${i}" title="빼기">✕</button>
         <div class="pg-el-body" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${el.html.replaceAll("{N}", i)}</div>
       </div>`;
@@ -550,6 +638,34 @@ pgCanvas.addEventListener("click", e => {
     [...car.querySelectorAll(".car-dots i")].forEach((d, i) => d.classList.toggle("is-on", i === next));
   }
 });
+
+/* 드래그로 순서 바꾸기 (⠿ 손잡이, 마우스+터치 겸용) */
+let dragEl = null;
+pgCanvas.addEventListener("pointerdown", e => {
+  const handle = e.target.closest(".pg-handle");
+  if (!handle) return;
+  e.preventDefault();
+  dragEl = handle.closest(".pg-el");
+  dragEl.classList.add("pg-dragging");
+  handle.setPointerCapture(e.pointerId);
+});
+pgCanvas.addEventListener("pointermove", e => {
+  if (!dragEl) return;
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest(".pg-el");
+  if (!over || over === dragEl || over.parentElement !== pgCanvas) return;
+  const els = [...pgCanvas.querySelectorAll(".pg-el")];
+  if (els.indexOf(dragEl) < els.indexOf(over)) over.after(dragEl);
+  else over.before(dragEl);
+});
+function endDrag() {
+  if (!dragEl) return;
+  dragEl.classList.remove("pg-dragging");
+  dragEl = null;
+  pgItems = [...pgCanvas.querySelectorAll(".pg-el")].map(el => pgItems[Number(el.dataset.i)]);
+  pgRender();
+}
+pgCanvas.addEventListener("pointerup", endDrag);
+pgCanvas.addEventListener("pointercancel", endDrag);
 
 $("#pgRecipe").addEventListener("click", () => {
   const bg = THEMES[pgBg];

@@ -48,10 +48,13 @@
       <p><strong>🔑 핵심 키워드</strong> <span id="styleKeys"></span></p>
     </div>
     <div class="style-color">
-      <label for="accentPick"><strong>🎨 포인트 색 바꾸기</strong></label>
+      <label for="accentPick"><strong>🎨 포인트 색</strong></label>
       <input type="color" id="accentPick" value="#2563eb">
-      <span class="style-color-hint">이 스타일의 주인공 색을 직접 골라보세요 — 버튼·토글·배지 색이 전부 바뀌어요</span>
+      <span class="style-color-sep"></span>
+      <label><strong>🖼️ 배경 색</strong></label>
+      <span id="bgPicks" class="bg-picks"></span>
       <button class="btn btn-ghost btn-sm" id="accentReset">기본색으로</button>
+      <span class="style-color-hint">색상판을 눌러 이 스타일의 주인공 색과 배경 색을 직접 조합해보세요. 스타일마다 따로 저장돼요.</span>
     </div>
   </div>
 </section>
@@ -62,7 +65,8 @@
 <section class="cat" id="playground">
   <h2 class="cat-title">🧪 믹스 & 매치 실험실 <span class="cat-en">Playground</span></h2>
   <p class="cat-desc">배경 스타일 하나를 깔고, 그 위에 요소들을 <strong>각각 다른 스타일로</strong> 올려보세요.
-  "글래스모피즘 배경 + 뉴모피즘 버튼 + 네오브루탈리즘 드롭다운" 같은 조합을 눈으로 확인하고, 마음에 들면 레시피를 복사해 AI에게 전달하면 돼요.</p>
+  "글래스모피즘 배경 + 뉴모피즘 버튼 + 네오브루탈리즘 드롭다운" 같은 조합을 눈으로 확인하고, 마음에 들면 레시피를 복사해 AI에게 전달하면 돼요.
+  요소의 ⠿ 손잡이를 끌면 순서도 바꿀 수 있어요.</p>
 
   <div class="pg">
     <div class="pg-controls">
