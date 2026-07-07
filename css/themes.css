@@ -1,0 +1,265 @@
+/* ============================================================
+   themes.css — 7가지 디자인 스타일 정의
+   body[data-theme="…"]에 따라 페이지 전체의 변수가 바뀐다.
+   ============================================================ */
+
+:root {
+  --ff-base: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  --ff-head: var(--ff-base);
+}
+
+/* ============ 1. 미니멀 & 플랫 (기본) ============ */
+body[data-theme="flat"] {
+  --c-bg: #f6f7f9;
+  --c-header: rgba(246, 247, 249, .85);
+  --c-surface: #ffffff;
+  --c-surface2: #f1f3f6;
+  --c-demo: #f6f7f9;
+  --c-popover: #ffffff;
+  --c-toast: #1f2430; --c-toast-text: #ffffff;
+  --c-text: #191c22; --c-muted: #667085;
+  --c-accent: #2563eb; --c-on-accent: #ffffff;
+  --c-border: #e4e7ec; --c-border-strong: #d0d5dd; --w-border: 1px;
+  --c-input: #ffffff; --c-track: #e4e7ec;
+  --c-knob: #ffffff; --c-knob-accent: #2563eb;
+  --c-seg-on: #ffffff; --c-seg-on-text: #191c22;
+  --c-focus: rgba(37, 99, 235, .18);
+  --c-star: #f59e0b;
+  --c-progress: #2563eb;
+  --c-card-img: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  --c-ok: #157347; --c-ok-bg: #e7f6ee;
+  --c-warn: #a16207; --c-warn-bg: #fdf6e3;
+  --c-danger: #d92d20; --c-danger-bg: #feeceb;
+  --c-info: #1d4ed8; --c-info-bg: #e9efff;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-btn: 8px; --r-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --sh-md: 0 4px 12px rgba(16, 24, 40, .08);
+  --sh-lg: 0 12px 32px rgba(16, 24, 40, .14);
+  --sh-btn: 0 1px 2px rgba(16, 24, 40, .1);
+  --sh-inset: none;
+  --glass-blur: 8px;
+}
+
+/* ============ 2. 글래스모피즘 ============ */
+body[data-theme="glass"] {
+  --c-bg: radial-gradient(900px 600px at 12% -5%, rgba(168, 85, 247, .55), transparent 60%),
+          radial-gradient(800px 600px at 88% 10%, rgba(34, 211, 238, .4), transparent 55%),
+          radial-gradient(900px 700px at 50% 110%, rgba(236, 72, 153, .35), transparent 60%),
+          #131033;
+  --c-header: rgba(19, 16, 51, .55);
+  --c-surface: rgba(255, 255, 255, .09);
+  --c-surface2: rgba(255, 255, 255, .13);
+  --c-demo: rgba(255, 255, 255, .06);
+  --c-popover: rgba(30, 25, 70, .85);
+  --c-toast: rgba(255, 255, 255, .92); --c-toast-text: #1e1b4b;
+  --c-text: #f4f5ff; --c-muted: rgba(228, 231, 255, .62);
+  --c-accent: #7dd3fc; --c-on-accent: #082f49;
+  --c-border: rgba(255, 255, 255, .18); --c-border-strong: rgba(255, 255, 255, .3); --w-border: 1px;
+  --c-input: rgba(255, 255, 255, .08); --c-track: rgba(255, 255, 255, .16);
+  --c-knob: #ffffff; --c-knob-accent: #ffffff;
+  --c-seg-on: rgba(255, 255, 255, .22); --c-seg-on-text: #ffffff;
+  --c-focus: rgba(125, 211, 252, .3);
+  --c-star: #fbbf24;
+  --c-progress: linear-gradient(90deg, #7dd3fc, #c084fc);
+  --c-card-img: linear-gradient(135deg, rgba(125, 211, 252, .3), rgba(192, 132, 252, .3));
+  --c-ok: #6ee7b7; --c-ok-bg: rgba(16, 185, 129, .16);
+  --c-warn: #fcd34d; --c-warn-bg: rgba(245, 158, 11, .16);
+  --c-danger: #fda4af; --c-danger-bg: rgba(244, 63, 94, .18);
+  --c-info: #93c5fd; --c-info-bg: rgba(59, 130, 246, .16);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-btn: 12px; --r-pill: 999px;
+  --sh-sm: 0 4px 16px rgba(5, 5, 30, .25);
+  --sh-md: 0 8px 32px rgba(5, 5, 30, .35);
+  --sh-lg: 0 20px 60px rgba(5, 5, 30, .5);
+  --sh-btn: 0 4px 20px rgba(125, 211, 252, .3);
+  --sh-inset: none;
+  --glass-blur: 18px;
+}
+body[data-theme="glass"] .badge-dot { border: none; }
+
+/* ============ 3. 뉴모피즘 ============ */
+body[data-theme="neu"] {
+  --c-bg: #e3e8f0;
+  --c-header: rgba(227, 232, 240, .9);
+  --c-surface: #e3e8f0;
+  --c-surface2: #dbe1eb;
+  --c-demo: transparent;
+  --c-popover: #e9edf4;
+  --c-toast: #3d4557; --c-toast-text: #ffffff;
+  --c-text: #3d4557; --c-muted: #8a94a8;
+  --c-accent: #6d5dfc; --c-on-accent: #ffffff;
+  --c-border: transparent; --c-border-strong: transparent; --w-border: 1px;
+  --c-input: #e3e8f0; --c-track: #d3dae5;
+  --c-knob: #ffffff; --c-knob-accent: #6d5dfc;
+  --c-seg-on: #e3e8f0; --c-seg-on-text: #6d5dfc;
+  --c-focus: rgba(109, 93, 252, .2);
+  --c-star: #f59e0b;
+  --c-progress: linear-gradient(90deg, #6d5dfc, #8f7ffd);
+  --c-card-img: linear-gradient(135deg, #d8def0, #e9edf7);
+  --c-ok: #0f8a5f; --c-ok-bg: #d9ece4;
+  --c-warn: #9a6a08; --c-warn-bg: #efe6d0;
+  --c-danger: #d13438; --c-danger-bg: #f2dcdd;
+  --c-info: #4c5ed8; --c-info-bg: #dde1f5;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-btn: 14px; --r-pill: 999px;
+  --sh-sm: 5px 5px 10px #bfc6d4, -5px -5px 10px #ffffff;
+  --sh-md: 8px 8px 16px #bcc3d2, -8px -8px 16px #ffffff;
+  --sh-lg: 12px 12px 24px #b6bdcc, -12px -12px 24px #ffffff;
+  --sh-btn: 5px 5px 10px #bfc6d4, -5px -5px 10px #ffffff;
+  --sh-inset: inset 3px 3px 7px #c3cad8, inset -3px -3px 7px #ffffff;
+  --glass-blur: 0px;
+}
+body[data-theme="neu"] .input,
+body[data-theme="neu"] .search,
+body[data-theme="neu"] .dropzone,
+body[data-theme="neu"] .seg,
+body[data-theme="neu"] .progress { box-shadow: var(--sh-inset); border-color: transparent; }
+body[data-theme="neu"] .btn-secondary,
+body[data-theme="neu"] .chip { border-color: transparent; }
+body[data-theme="neu"] .toggle + i { box-shadow: var(--sh-inset); }
+body[data-theme="neu"] .check input:not(:checked) + i,
+body[data-theme="neu"] .radio input:not(:checked) + i { box-shadow: var(--sh-inset); }
+body[data-theme="neu"] .seg input:checked + span { box-shadow: 3px 3px 7px #bfc6d4, -3px -3px 7px #ffffff; }
+
+/* ============ 4. 클레이모피즘 ============ */
+body[data-theme="clay"] {
+  --c-bg: linear-gradient(160deg, #fdf1f7 0%, #f0edff 55%, #e8f6ff 100%);
+  --c-header: rgba(253, 244, 250, .8);
+  --c-surface: #ffffff;
+  --c-surface2: #f4effc;
+  --c-demo: #faf6ff;
+  --c-popover: #ffffff;
+  --c-toast: #5b4b8a; --c-toast-text: #ffffff;
+  --c-text: #443c68; --c-muted: #9187b5;
+  --c-accent: #9b7bf7; --c-on-accent: #ffffff;
+  --c-border: #efe9fb; --c-border-strong: #e2d9f7; --w-border: 1px;
+  --c-input: #faf7ff; --c-track: #eae3f8;
+  --c-knob: #ffffff; --c-knob-accent: #9b7bf7;
+  --c-seg-on: #ffffff; --c-seg-on-text: #7c5df0;
+  --c-focus: rgba(155, 123, 247, .22);
+  --c-star: #fbbf24;
+  --c-progress: linear-gradient(90deg, #9b7bf7, #f89bc5);
+  --c-card-img: linear-gradient(135deg, #f3ecff, #ffe9f4);
+  --c-ok: #16875f; --c-ok-bg: #e2f6ec;
+  --c-warn: #b07908; --c-warn-bg: #fdf2d9;
+  --c-danger: #e5548a; --c-danger-bg: #fde8f0;
+  --c-info: #6d7ef0; --c-info-bg: #e9ecfe;
+  --r-sm: 14px; --r-md: 18px; --r-lg: 26px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 6px 14px rgba(155, 123, 247, .16), inset 0 -4px 8px rgba(120, 90, 200, .06), inset 0 4px 8px rgba(255, 255, 255, .9);
+  --sh-md: 0 12px 28px rgba(155, 123, 247, .22), inset 0 -6px 12px rgba(120, 90, 200, .07), inset 0 6px 12px rgba(255, 255, 255, .9);
+  --sh-lg: 0 24px 48px rgba(120, 90, 200, .28);
+  --sh-btn: 0 8px 18px rgba(155, 123, 247, .4), inset 0 -4px 8px rgba(60, 20, 140, .25), inset 0 4px 8px rgba(255, 255, 255, .35);
+  --sh-inset: inset 0 2px 6px rgba(120, 90, 200, .08);
+  --glass-blur: 0px;
+}
+
+/* ============ 5. 머티리얼 ============ */
+body[data-theme="material"] {
+  --ff-head: Roboto, var(--ff-base);
+  --c-bg: #fdf8fd;
+  --c-header: rgba(253, 248, 253, .9);
+  --c-surface: #ffffff;
+  --c-surface2: #f3edf7;
+  --c-demo: #f7f2fa;
+  --c-popover: #ffffff;
+  --c-toast: #322f35; --c-toast-text: #f5eff7;
+  --c-text: #1d1b20; --c-muted: #6f6a75;
+  --c-accent: #6750a4; --c-on-accent: #ffffff;
+  --c-border: #e7e0ec; --c-border-strong: #cac4d0; --w-border: 1px;
+  --c-input: #ffffff; --c-track: #e7e0ec;
+  --c-knob: #ffffff; --c-knob-accent: #6750a4;
+  --c-seg-on: #e8def8; --c-seg-on-text: #4a4459;
+  --c-focus: rgba(103, 80, 164, .18);
+  --c-star: #f59e0b;
+  --c-progress: #6750a4;
+  --c-card-img: linear-gradient(135deg, #e8def8, #d0bcff);
+  --c-ok: #1b6e3d; --c-ok-bg: #e2f3e7;
+  --c-warn: #8a5a00; --c-warn-bg: #f8efd8;
+  --c-danger: #b3261e; --c-danger-bg: #f9dedc;
+  --c-info: #4f5b92; --c-info-bg: #e1e5f9;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-btn: 999px; --r-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .08);
+  --sh-md: 0 2px 6px rgba(0, 0, 0, .14), 0 4px 12px rgba(0, 0, 0, .1);
+  --sh-lg: 0 8px 24px rgba(0, 0, 0, .2);
+  --sh-btn: 0 1px 3px rgba(0, 0, 0, .2);
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+
+/* ============ 6. 네온 / 사이버펑크 ============ */
+body[data-theme="neon"] {
+  --ff-head: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --c-bg: linear-gradient(rgba(0, 229, 255, .045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 229, 255, .045) 1px, transparent 1px),
+          radial-gradient(800px 500px at 80% -10%, rgba(255, 46, 196, .16), transparent 60%),
+          #060611;
+  --c-header: rgba(6, 6, 17, .8);
+  --c-surface: #0d0d1e;
+  --c-surface2: #14142b;
+  --c-demo: #090916;
+  --c-popover: #12122a;
+  --c-toast: #00e5ff; --c-toast-text: #04101a;
+  --c-text: #dffaff; --c-muted: #7e8fa8;
+  --c-accent: #00e5ff; --c-on-accent: #04121c;
+  --c-border: rgba(0, 229, 255, .22); --c-border-strong: rgba(0, 229, 255, .4); --w-border: 1px;
+  --c-input: #0a0a1a; --c-track: #1c1c38;
+  --c-knob: #dffaff; --c-knob-accent: #00e5ff;
+  --c-seg-on: rgba(0, 229, 255, .16); --c-seg-on-text: #00e5ff;
+  --c-focus: rgba(0, 229, 255, .25);
+  --c-star: #ffe14d;
+  --c-progress: linear-gradient(90deg, #00e5ff, #ff2ec4);
+  --c-card-img: linear-gradient(135deg, rgba(0, 229, 255, .18), rgba(255, 46, 196, .18));
+  --c-ok: #34ffb0; --c-ok-bg: rgba(52, 255, 176, .1);
+  --c-warn: #ffe14d; --c-warn-bg: rgba(255, 225, 77, .1);
+  --c-danger: #ff5c7a; --c-danger-bg: rgba(255, 92, 122, .12);
+  --c-info: #59b7ff; --c-info-bg: rgba(89, 183, 255, .1);
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-btn: 6px; --r-pill: 6px;
+  --sh-sm: 0 0 12px rgba(0, 229, 255, .08);
+  --sh-md: 0 0 20px rgba(0, 229, 255, .18);
+  --sh-lg: 0 0 40px rgba(0, 229, 255, .28);
+  --sh-btn: 0 0 16px rgba(0, 229, 255, .55);
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+body[data-theme="neon"] { background-size: 34px 34px, 34px 34px, auto, auto; }
+body[data-theme="neon"] .hero h1 { text-shadow: 0 0 24px rgba(0, 229, 255, .55); }
+body[data-theme="neon"] .cat-title { text-shadow: 0 0 16px rgba(0, 229, 255, .35); }
+body[data-theme="neon"] .btn-primary:hover { box-shadow: 0 0 26px rgba(0, 229, 255, .8); }
+body[data-theme="neon"] .badge-accent { box-shadow: 0 0 10px rgba(0, 229, 255, .5); }
+
+/* ============ 7. 네오브루탈리즘 ============ */
+body[data-theme="brutal"] {
+  --c-bg: #f6efdf;
+  --c-header: #f6efdf;
+  --c-surface: #ffffff;
+  --c-surface2: #f3ecd9;
+  --c-demo: #faf5e8;
+  --c-popover: #ffffff;
+  --c-toast: #111111; --c-toast-text: #ffe14d;
+  --c-text: #111111; --c-muted: #4c4636;
+  --c-accent: #ffd23f; --c-on-accent: #111111;
+  --c-border: #111111; --c-border-strong: #111111; --w-border: 2.5px;
+  --c-input: #ffffff; --c-track: #e9e0c8;
+  --c-knob: #ffffff; --c-knob-accent: #ffd23f;
+  --c-seg-on: #ffd23f; --c-seg-on-text: #111111;
+  --c-focus: rgba(255, 90, 40, .3);
+  --c-star: #ff5a28;
+  --c-progress: #ff5a28;
+  --c-card-img: #b8e8ff;
+  --c-ok: #0c7a43; --c-ok-bg: #c9f3d8;
+  --c-warn: #8a5a00; --c-warn-bg: #ffe9a8;
+  --c-danger: #d21f1f; --c-danger-bg: #ffd2cc;
+  --c-info: #1747c4; --c-info-bg: #cfe0ff;
+  --r-sm: 3px; --r-md: 5px; --r-lg: 8px; --r-btn: 5px; --r-pill: 5px;
+  --sh-sm: 3px 3px 0 #111111;
+  --sh-md: 5px 5px 0 #111111;
+  --sh-lg: 8px 8px 0 #111111;
+  --sh-btn: 4px 4px 0 #111111;
+  --sh-inset: none;
+  --glass-blur: 0px;
+}
+body[data-theme="brutal"] .btn { border-color: #111; font-weight: 800; }
+body[data-theme="brutal"] .btn-ghost { border-color: transparent; }
+body[data-theme="brutal"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; filter: none; }
+body[data-theme="brutal"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+body[data-theme="brutal"] .hero h1 { text-transform: none; }
+body[data-theme="brutal"] .badge { border: 2px solid #111; }
+body[data-theme="brutal"] .avatar { border-color: #111; }
